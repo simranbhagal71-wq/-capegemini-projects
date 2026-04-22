@@ -1,0 +1,75 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 books = []\
+\
+\
+#Add Books\
+def add_books():\
+    name = input("Enter Book name: ")\
+    books.append(name)\
+    print("Books Added!!")\
+\
+#Show Books\
+def show_books():\
+    if len(books) == 0:\
+        print("No books available!")\
+    else:\
+        print("Books available!")\
+        for b in books:\
+            print(b)\
+\
+#Issue Books\
+def issue_books():\
+    show_books()\
+    name = input("Enter Book name: ")\
+    if name in books:\
+        books.remove(name)\
+        issued_books.append(name)\
+        print("Books issued!!")\
+    else:\
+        print("There is no book to be issued!!")\
+\
+\
+#Return Books\
+def return_books():\
+    name = input("Enter name of book to be return: ")\
+    if name in issued_books:\
+        issued_books.remove(name)\
+        books.append(name)\
+        print("Book Returned!!")\
+\
+    else:\
+        print("No book returned!!")\
+        \
+\
+\
+\
+\
+\
+#Main Body!!!\
+def library():\
+     while True:\
+         print("\\n1. Add Books")\
+         print("2. Show Books")\
+         print("3. Issue Books")\
+         print("4. Return Books")\
+         print("5. Exit")\
+\
+         choice = int(input("Enter Choice: "))\
+         if choice == 1:\
+             add_books()\
+         elif choice == 2:\
+             show_books()\
+         elif choice == 3:\
+             issue_books()\
+         elif choice == 4:\
+             return books\
+         elif choice == 5: \
+             print("Thank You!")\
+\
+library()}
